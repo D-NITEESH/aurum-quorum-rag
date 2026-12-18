@@ -9,6 +9,7 @@ from qdrant_client.http.exceptions import ResponseHandlingException, UnexpectedR
 from src.agents.schemas import PDFSearchOutput, SQLQueryResult
 from src.config import Settings, get_settings
 from src.retrieval.retriever import Retriever
+from src.security.injection_defense import quarantine_chunks
 
 
 class SQLGuardError(ValueError):
@@ -94,14 +95,12 @@ def pdf_search_tool(query: str, settings: Settings | None = None) -> PDFSearchOu
             fetch_k=cfg.fetch_k,
             top_k=cfg.top_k,
         )
-        formatted = "\n\n".join(
-            f"[{c.source_id} p.{c.page}] {c.text}" for c in resp.chunks
-        )
+        quarantined = quarantine_chunks(resp.chunks)
         return PDFSearchOutput(
             query=query,
-            chunks=resp.chunks,
-            formatted_context=formatted,
-            quarantined_count=0,
+            chunks=quarantined.safe_chunks,
+            formatted_context=quarantined.wrapped_context,
+            quarantined_count=quarantined.quarantined_count,
             degraded=False,
             error=None,
         )
