@@ -1,0 +1,10 @@
+{
+  "question_count": 10,
+  "relevance_definition": "chunk contains verbatim snippet or snippet page for expected source",
+  "modes": {
+    "bm25": 0.9,
+    "dense": 0.9,
+    "hybrid": 1.0,
+    "hybrid_rerank": 1.0
+  }
+}

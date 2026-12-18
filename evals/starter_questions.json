@@ -1,0 +1,72 @@
+[
+  {
+    "id": "starter_01",
+    "question": "What advertising services does Apple offer in its Services segment?",
+    "expected_source": "AAPL_annual_report.pdf",
+    "page": 5,
+    "verbatim_snippet": "advertising services include third-party licensing arrangements and the Company’s own advertising platforms"
+  },
+  {
+    "id": "starter_02",
+    "question": "What does Apple say its ability to compete successfully depends heavily on?",
+    "expected_source": "AAPL_annual_report.pdf",
+    "page": 6,
+    "verbatim_snippet": "ability to compete successfully depends heavily on ensuring the continuing and timely introduction of innovative"
+  },
+  {
+    "id": "starter_03",
+    "question": "What component supply agreements risk does Apple describe?",
+    "expected_source": "AAPL_annual_report.pdf",
+    "page": 6,
+    "verbatim_snippet": "extend or renew agreements for the supply of components on similar terms, or at all"
+  },
+  {
+    "id": "starter_04",
+    "question": "What AppleCare support portfolio does Apple offer?",
+    "expected_source": "AAPL_annual_report.pdf",
+    "page": 5,
+    "verbatim_snippet": "AppleCare The Company offers a portfolio of fee-based service and support"
+  },
+  {
+    "id": "starter_05",
+    "question": "What milestone did Microsoft report for annual Azure revenue?",
+    "expected_source": "MSFT_annual_report.pdf",
+    "page": 7,
+    "verbatim_snippet": "surpassing $75 billion in annual Azure revenue for the first time"
+  },
+  {
+    "id": "starter_06",
+    "question": "Which international human rights framework does Microsoft follow across its supply chain?",
+    "expected_source": "MSFT_annual_report.pdf",
+    "page": 6,
+    "verbatim_snippet": "Following the UN Guiding Principles on Business and Human Rights"
+  },
+  {
+    "id": "starter_07",
+    "question": "How does Microsoft describe its role in the AI platform shift?",
+    "expected_source": "MSFT_annual_report.pdf",
+    "page": 3,
+    "verbatim_snippet": "Microsoft is once again at the heart of a generational moment in technology as we find ourselves in the midst of the AI platform"
+  },
+  {
+    "id": "starter_08",
+    "question": "What AI products and services is Tesla focused on bringing into the real world?",
+    "expected_source": "TSLA_annual_report.pdf",
+    "page": 5,
+    "verbatim_snippet": "bringing artificial intelligence (“AI”) into the real world, through products and services like Full Self-Driving"
+  },
+  {
+    "id": "starter_09",
+    "question": "In which U.S. states does Tesla have manufacturing facilities?",
+    "expected_source": "TSLA_annual_report.pdf",
+    "page": 10,
+    "verbatim_snippet": "manufacturing facilities in the U.S. in California, New York, Texas and Nevada"
+  },
+  {
+    "id": "starter_10",
+    "question": "How did the OBBBA enacted on July 4, 2025 affect electric vehicle tax credits for Tesla?",
+    "expected_source": "TSLA_annual_report.pdf",
+    "page": 10,
+    "verbatim_snippet": "repeals individual consumer tax credits for electric vehicles and residential energy property"
+  }
+]
