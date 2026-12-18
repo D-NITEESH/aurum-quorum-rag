@@ -1,4 +1,4 @@
--- Schema and read-only role for finsight-agent-rag (PostgreSQL 15)
+-- Schema and read-only role for AurumQuorumRAG (PostgreSQL 15)
 
 CREATE TABLE IF NOT EXISTS companies (
     ticker VARCHAR(10) PRIMARY KEY,
@@ -19,15 +19,15 @@ CREATE TABLE IF NOT EXISTS financial_metrics (
 
 DO $$
 BEGIN
-    IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'finrag_ro') THEN
-        CREATE ROLE finrag_ro WITH LOGIN PASSWORD 'finrag_ro_pass';
+    IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'aurum_ro') THEN
+        CREATE ROLE aurum_ro WITH LOGIN PASSWORD 'aurum_ro_pass';
     END IF;
 END
 $$;
 
-ALTER ROLE finrag_ro SET statement_timeout = '5000';
-ALTER ROLE finrag_ro SET default_transaction_read_only = on;
+ALTER ROLE aurum_ro SET statement_timeout = '5000';
+ALTER ROLE aurum_ro SET default_transaction_read_only = on;
 
-GRANT USAGE ON SCHEMA public TO finrag_ro;
-GRANT SELECT ON companies, financial_metrics TO finrag_ro;
-REVOKE INSERT, UPDATE, DELETE, TRUNCATE ON ALL TABLES IN SCHEMA public FROM finrag_ro;
+GRANT USAGE ON SCHEMA public TO aurum_ro;
+GRANT SELECT ON companies, financial_metrics TO aurum_ro;
+REVOKE INSERT, UPDATE, DELETE, TRUNCATE ON ALL TABLES IN SCHEMA public FROM aurum_ro;

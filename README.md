@@ -1,4 +1,4 @@
-# finsight-agent-rag
+# AurumQuorumRAG
 
 Multi-agent financial RAG system built with LangChain tool-calling agents, a Pydantic-routed Python supervisor loop (max 5 iterations), hybrid retrieval (Qdrant dense + BM25 + Reciprocal Rank Fusion + cross-encoder reranking), read-only PostgreSQL text-to-SQL analytics, a Redis semantic cache, and a three-layer prompt-injection defense.
 
@@ -42,7 +42,7 @@ flowchart TD
         RET["Hybrid Retrieval: Qdrant Dense + BM25 -> RRF (k=60, top 20) -> CrossEncoder Rerank (top 4)"]
         L2["Layer 2: Chunk Quarantine + Untrusted-Data Delimiters"]
         QDRANT[("Qdrant v1.20.2 + bm25_corpus.json")]
-        PG[("PostgreSQL 15 (finrag_ro, timeout 5s, SELECT/WITH, LIMIT 50)")]
+        PG[("PostgreSQL 15 (aurum_ro, timeout 5s, SELECT/WITH, LIMIT 50)")]
         PDF --> RET --> L2
         RET --- QDRANT
         SQL --- PG
@@ -65,8 +65,8 @@ flowchart TD
 
 1. **Clone and create virtual environment**
    ```bash
-   git clone <your-repo-url> finsight-agent-rag
-   cd finsight-agent-rag
+   git clone <your-repo-url> AurumQuorumRAG
+   cd AurumQuorumRAG
    python -m venv .venv
    # Windows PowerShell: .\.venv\Scripts\Activate.ps1
    # Linux/macOS: source .venv/bin/activate

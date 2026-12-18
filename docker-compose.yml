@@ -1,24 +1,24 @@
 services:
   postgres:
     image: postgres:15
-    container_name: finsight-postgres
+    container_name: aurum-postgres
     environment:
-      POSTGRES_USER: ${POSTGRES_USER:-finrag_admin}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-finrag_admin_pass}
-      POSTGRES_DB: ${POSTGRES_DB:-finrag}
+      POSTGRES_USER: ${POSTGRES_USER:-aurum_admin}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-aurum_admin_pass}
+      POSTGRES_DB: ${POSTGRES_DB:-aurum_quorum_rag}
     ports:
       - "5432:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-finrag_admin} -d ${POSTGRES_DB:-finrag}"]
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-aurum_admin} -d ${POSTGRES_DB:-aurum_quorum_rag}"]
       interval: 5s
       timeout: 5s
       retries: 10
 
   qdrant:
     image: qdrant/qdrant:v1.20.2
-    container_name: finsight-qdrant
+    container_name: aurum-qdrant
     ports:
       - "16333:6333"
       - "16334:6334"
@@ -32,7 +32,7 @@ services:
 
   redis:
     image: redis:alpine
-    container_name: finsight-redis
+    container_name: aurum-redis
     ports:
       - "6379:6379"
     volumes:

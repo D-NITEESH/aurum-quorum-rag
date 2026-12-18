@@ -78,7 +78,7 @@ class CacheLookupResult:
 class SemanticCache:
     """Redis semantic cache with sha256 keys, dense embeddings, O1 history bypass, O2 entity match."""
 
-    KEY_PREFIX = "finrag:cache:"
+    KEY_PREFIX = "aurum:cache:"
 
     def __init__(
         self,

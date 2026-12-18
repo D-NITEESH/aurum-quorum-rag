@@ -1,1 +1,1 @@
-"""finsight-agent-rag source package."""
+"""AurumQuorumRAG source package."""

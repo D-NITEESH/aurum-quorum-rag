@@ -1,4 +1,4 @@
-"""Centralized Pydantic configuration for finsight-agent-rag."""
+"""Centralized Pydantic configuration for AurumQuorumRAG."""
 
 from functools import lru_cache
 from pathlib import Path
@@ -26,14 +26,14 @@ class Settings(BaseSettings):
     reranker_model: str = "BAAI/bge-reranker-base"
 
     # PostgreSQL (read-only app role vs admin role for schema/seed)
-    postgres_url: str = "postgresql://finrag_ro:finrag_ro_pass@localhost:5432/finrag"
+    postgres_url: str = "postgresql://aurum_ro:aurum_ro_pass@localhost:5432/aurum_quorum_rag"
     postgres_admin_url: str = (
-        "postgresql://finrag_admin:finrag_admin_pass@localhost:5432/finrag"
+        "postgresql://aurum_admin:aurum_admin_pass@localhost:5432/aurum_quorum_rag"
     )
 
     # Qdrant
     qdrant_url: str = "http://localhost:16333"
-    qdrant_collection: str = "fin_rag_docs"
+    qdrant_collection: str = "aurum_quorum_docs"
 
     # Redis
     redis_url: str = "redis://localhost:6379/0"

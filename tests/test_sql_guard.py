@@ -55,7 +55,7 @@ def test_sql_executor_explicit_error_no_mock() -> None:
 
     bad_db = Settings(
         _env_file=None,
-        postgres_url="postgresql://finrag_ro:finrag_ro_pass@localhost:59999/finrag",
+        postgres_url="postgresql://aurum_ro:aurum_ro_pass@localhost:59999/aurum_quorum_rag",
     )
     conn_err = sql_executor_tool("SELECT ticker FROM companies", settings=bad_db)
     assert conn_err.error is not None

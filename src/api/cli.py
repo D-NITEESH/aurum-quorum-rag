@@ -16,7 +16,7 @@ def run_cli(query: str | None = None) -> int:
         return 0
 
     history: list[dict] = []
-    print("finsight-agent-rag CLI (type 'exit' or 'quit' to stop)")
+    print("AurumQuorumRAG CLI (type 'exit' or 'quit' to stop)")
     while True:
         try:
             user_input = input("\n> ").strip()
@@ -38,7 +38,7 @@ def run_cli(query: str | None = None) -> int:
 
 def main() -> None:
     """Parse CLI arguments and run."""
-    parser = argparse.ArgumentParser(description="finsight-agent-rag CLI")
+    parser = argparse.ArgumentParser(description="AurumQuorumRAG CLI")
     parser.add_argument("--query", type=str, default=None, help="Single query to execute.")
     args = parser.parse_args()
     raise SystemExit(run_cli(query=args.query))

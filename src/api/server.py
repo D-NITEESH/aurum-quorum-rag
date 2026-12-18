@@ -13,7 +13,7 @@ from src.config import get_settings
 from src.llm.cache import SemanticCache
 
 app = FastAPI(
-    title="finsight-agent-rag",
+    title="AurumQuorumRAG",
     description="Multi-agent financial RAG API (Supervisor + PDF/SQL + Semantic Cache + 3-Layer Security)",
     version="0.1.0",
 )
