@@ -1,0 +1,21 @@
+ticker,quarter,revenue_millions,net_income_millions,eps,source_url,fetched_on
+AAPL,Q4 2026,114477,30711,2.10,https://stockanalysis.com/stocks/aapl/financials/?p=quarterly,2026-12-18
+AAPL,Q3 2026,109417,29789,2.02,https://stockanalysis.com/stocks/aapl/financials/?p=quarterly,2026-12-18
+AAPL,Q2 2026,111184,29578,2.01,https://stockanalysis.com/stocks/aapl/financials/?p=quarterly,2026-12-18
+AAPL,Q1 2026,143756,42097,2.84,https://stockanalysis.com/stocks/aapl/financials/?p=quarterly,2026-12-18
+MSFT,Q1 2027,92279,36629,4.92,https://stockanalysis.com/stocks/msft/financials/?p=quarterly,2026-12-18
+MSFT,Q4 2026,90007,35766,4.81,https://stockanalysis.com/stocks/msft/financials/?p=quarterly,2026-12-18
+MSFT,Q3 2026,82886,31778,4.27,https://stockanalysis.com/stocks/msft/financials/?p=quarterly,2026-12-18
+MSFT,Q2 2026,81273,38458,5.16,https://stockanalysis.com/stocks/msft/financials/?p=quarterly,2026-12-18
+TSLA,Q3 2026,28046,787,0.22,https://stockanalysis.com/stocks/tsla/financials/?p=quarterly,2026-12-18
+TSLA,Q2 2026,28236,1116,0.32,https://stockanalysis.com/stocks/tsla/financials/?p=quarterly,2026-12-18
+TSLA,Q1 2026,22387,477,0.13,https://stockanalysis.com/stocks/tsla/financials/?p=quarterly,2026-12-18
+TSLA,Q4 2025,24901,840,0.24,https://stockanalysis.com/stocks/tsla/financials/?p=quarterly,2026-12-18
+AMZN,Q3 2026,201944,20685,1.89,https://stockanalysis.com/stocks/amzn/financials/?p=quarterly,2026-12-18
+AMZN,Q2 2026,200606,62647,5.75,https://stockanalysis.com/stocks/amzn/financials/?p=quarterly,2026-12-18
+AMZN,Q1 2026,181519,30255,2.78,https://stockanalysis.com/stocks/amzn/financials/?p=quarterly,2026-12-18
+AMZN,Q4 2025,213386,21192,1.95,https://stockanalysis.com/stocks/amzn/financials/?p=quarterly,2026-12-18
+GOOGL,Q3 2026,127577,26170,2.12,https://stockanalysis.com/stocks/googl/financials/?p=quarterly,2026-12-18
+GOOGL,Q2 2026,119796,112107,9.11,https://stockanalysis.com/stocks/googl/financials/?p=quarterly,2026-12-18
+GOOGL,Q1 2026,109896,62578,5.11,https://stockanalysis.com/stocks/googl/financials/?p=quarterly,2026-12-18
+GOOGL,Q4 2025,113829,34455,2.81,https://stockanalysis.com/stocks/googl/financials/?p=quarterly,2026-12-18

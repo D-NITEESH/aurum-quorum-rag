@@ -1,0 +1,17 @@
+{
+  "pdf_count": 3,
+  "pdf_tickers": [
+    "AAPL",
+    "MSFT",
+    "TSLA"
+  ],
+  "chunk_count": 427,
+  "sql_row_count": 20,
+  "sql_tickers": [
+    "AAPL",
+    "AMZN",
+    "GOOGL",
+    "MSFT",
+    "TSLA"
+  ]
+}

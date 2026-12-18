@@ -1,0 +1,24 @@
+# Secrets
+.env
+*.env.local
+
+# Python virtual environments
+.venv/
+venv/
+
+# Python caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ruff_cache/
+
+# Local generated caches / indices
+data/bm25_corpus.json
+*.pkl
+.cache/
+huggingface_cache/
+
+# OS / IDE
+.DS_Store
+Thumbs.db
