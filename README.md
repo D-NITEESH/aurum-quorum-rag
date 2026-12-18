@@ -4,34 +4,61 @@ Multi-agent financial RAG system built with LangChain tool-calling agents, a Pyd
 
 ## Architecture
 
-```text
-User (FastAPI /docs or CLI)
-   │
-   ▼
-Shared Pipeline: handle_query()  [src/agents/pipeline.py]
-   │
-   ├──► Layer 1: Input regex screen (0 LLM calls) ──► Block if matched
-   │
-   ├──► Semantic Cache (Redis + BAAI/bge-small-en-v1.5, cos >= 0.95, sha256, TTL 86400s)
-   │       • Skips read & write when chat_history is present (O1)
-   │       • Requires exact match on tickers, quarters, and years (O2)
-   │       • Flagged RAM fallback (degraded=true) if Redis is unreachable
-   │
-   ▼ (cache miss)
-Master Supervisor Loop (max 5 iterations, Pydantic RouteDecision)  [src/agents/supervisor.py]
-   │   • O3 rule: revenue / net income / EPS -> SQL; risks / outlook / explanations -> PDF
-   ├──► CALL_PDF_AGENT ──► pdf_search_tool ──► Qdrant + BM25 -> RRF (k=60, top 20)
-   │                                            -> CrossEncoder reranker (top 4)
-   │                                            -> Layer 2 quarantine + <<RETRIEVED_DOCUMENT_DATA>> delimiters
-   ├──► CALL_SQL_AGENT ──► sql_executor_tool ──► PostgreSQL 15 (read-only role, statement_timeout=5000ms,
-   │                                              SELECT/WITH only, no ';' stacking, subquery LIMIT 50 + truncated flag)
-   └──► FINISH
-   │
-   ▼
-Layer 3: Output check (prompt-leak / hijack-echo / key-leak screen)
-   │
-   ▼
-Cache write (if no chat_history) + Answer + Execution Trace
+```mermaid
+flowchart TD
+    subgraph Entry["1. Entrypoints"]
+        API["FastAPI Server (/api/chat, /docs) [src/api/server.py]"]
+        CLI["CLI (--query / interactive) [src/api/cli.py]"]
+    end
+
+    API --> P["Shared Pipeline: handle_query() [src/agents/pipeline.py]"]
+    CLI --> P
+
+    subgraph PreScreen["2. Input Guard & Semantic Cache"]
+        L1["Layer 1: Input Regex Screen (0 LLM calls)"]
+        CACHE["Semantic Cache (BAAI/bge-small-en-v1.5, cos >= 0.95, sha256, TTL 86400s)"]
+        REDIS[("Redis Alpine")]
+        RAM["RAM Fallback (degraded=true)"]
+        CACHE --- REDIS
+        CACHE -. "Redis unreachable" .-> RAM
+    end
+
+    P --> L1
+    L1 -- "Blocked" --> BLK["Return Refusal (blocked=true, LAYER1_BLOCK)"]
+    L1 -- "Clean" --> CACHE
+    CACHE -- "Hit (no history & exact tickers/quarters/years)" --> HIT["Return Cached Answer (cache_hit=true)"]
+
+    subgraph Loop["3. Master Supervisor Loop (max 5 iterations)"]
+        SUP["Supervisor.run() (Pydantic RouteDecision + O3 Rule) [src/agents/supervisor.py]"]
+        PDF["PDFSpecialist -> pdf_search_tool"]
+        SQL["SQLSpecialist -> sql_executor_tool"]
+        SUP -- "CALL_PDF_AGENT (risks/outlook/explanations)" --> PDF
+        SUP -- "CALL_SQL_AGENT (revenue/net income/EPS)" --> SQL
+        PDF -- "Append worker output" --> SUP
+        SQL -- "Append worker output" --> SUP
+    end
+
+    subgraph Data["4. Retrieval & Storage"]
+        RET["Hybrid Retrieval: Qdrant Dense + BM25 -> RRF (k=60, top 20) -> CrossEncoder Rerank (top 4)"]
+        L2["Layer 2: Chunk Quarantine + Untrusted-Data Delimiters"]
+        QDRANT[("Qdrant v1.20.2 + bm25_corpus.json")]
+        PG[("PostgreSQL 15 (finrag_ro, timeout 5s, SELECT/WITH, LIMIT 50)")]
+        PDF --> RET --> L2
+        RET --- QDRANT
+        SQL --- PG
+    end
+
+    CACHE -- "Miss or History Present (O1)" --> SUP
+
+    subgraph PostScreen["5. Output Guard & Cache Write"]
+        L3["Layer 3: Output Check (Prompt Leak / Hijack Echo / Key Leak)"]
+        CW["Cache Store (if no chat_history) -> Return Answer + Trace"]
+        REDACT["Return Redacted Answer (blocked=true, LAYER3_FLAG, skip cache write)"]
+        L3 -- "Clean" --> CW
+        L3 -- "Flagged" --> REDACT
+    end
+
+    SUP -- "FINISH / Max 5 Cap" --> L3
 ```
 
 ## Quickstart (Fresh Clone)
