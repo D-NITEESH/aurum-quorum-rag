@@ -1,0 +1,8 @@
+{
+  "queries_tested": 10,
+  "hit_p50_ms": 15.588,
+  "hit_p95_ms": 17.351,
+  "miss_p50_ms": 14.43,
+  "miss_p95_ms": 1688.783,
+  "backend": "redis"
+}

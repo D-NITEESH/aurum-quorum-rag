@@ -59,3 +59,69 @@ class SQLQueryResult(BaseModel):
     truncated: bool = False
     degraded: bool = False
     error: str | None = None
+
+
+class RouteDecision(BaseModel):
+    """Pydantic routing decision returned by the Supervisor LLM."""
+
+    next_action: Literal["CALL_PDF_AGENT", "CALL_SQL_AGENT", "FINISH"]
+    instructions: str
+    final_answer: str | None = None
+
+
+class TraceStep(BaseModel):
+    """Single step in the execution trace."""
+
+    iteration: int
+    action: str
+    input: str
+    output: str
+    degraded: bool = False
+
+
+class SupervisorResponse(BaseModel):
+    """Output returned by Supervisor.run()."""
+
+    answer: str
+    trace: list[TraceStep] = Field(default_factory=list)
+    cache_hit: bool = False
+    degraded: bool = False
+    latency_ms: float
+
+
+class ChatResponse(BaseModel):
+    """Unified response returned by pipeline.handle_query()."""
+
+    answer: str
+    trace: list[TraceStep] = Field(default_factory=list)
+    cache_hit: bool = False
+    degraded: bool = False
+    blocked: bool = False
+    latency_ms: float
+
+
+class CacheEntry(BaseModel):
+    """Semantic cache entry stored in Redis (or RAM fallback)."""
+
+    query_hash: str
+    query: str
+    embedding: list[float]
+    answer: str
+    tickers: list[str] = Field(default_factory=list)
+    quarters: list[str] = Field(default_factory=list)
+    years: list[str] = Field(default_factory=list)
+    created_at: float
+
+
+class CacheStats(BaseModel):
+    """Cache runtime statistics exposed via /api/cache/stats."""
+
+    backend: Literal["redis", "ram"]
+    degraded: bool
+    hits: int
+    misses: int
+    hit_p50_ms: float | None = None
+    hit_p95_ms: float | None = None
+    miss_p50_ms: float | None = None
+    miss_p95_ms: float | None = None
+    entries: int
