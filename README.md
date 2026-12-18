@@ -147,9 +147,4 @@ Every number below comes directly from committed result files in `evals/results/
 - LLM-based injection classifier
 - Nightly RAGAS in CI
 
-## Resume Bullets (from `evals/results/*.json`)
 
-- Built a multi-agent financial RAG system (LangChain, FastAPI, Qdrant, PostgreSQL, Redis) with a Pydantic-routed supervisor loop (max 5 steps) over a PDF research agent and a read-only text-to-SQL agent covering **3** annual reports (**427** chunks) and **20** quarterly records across 5 tickers.
-- Hybrid retrieval (`BAAI/bge-small-en-v1.5` dense + BM25 with RRF `k=60`) raised `recall@4` from **0.6667** (BM25 only) and **0.4167** (dense only) to **0.75** on the **12** PDF/combined questions of a **20**-question golden set.
-- Three-layer prompt-injection defense blocked **60/60** adversarial prompts (`0.0083 ms` p50) and quarantined **20/20** poisoned chunks with **0.0%** false positives on **60** clean queries and **0/10** on clean chunks.
-- Redis semantic cache achieved **15.588 ms** p50 hit latency (**17.351 ms** p95) with history-aware bypass and entity-exact matching; local RAGAS evaluation (`granite4:latest`) measured **0.8993** faithfulness and **0.6667** context recall on **12** PDF+combined questions, with offline lint/unit/security checks enforced in GitHub Actions.
