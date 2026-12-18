@@ -1,0 +1,179 @@
+[
+  {
+    "id": "gs_01",
+    "question": "Where are Apple's outsourcing partners primarily located for manufacturing?",
+    "expected_route": "pdf",
+    "ground_truth": "Apple's outsourcing partners are located primarily in China mainland, India, Japan, South Korea, Taiwan, and Vietnam.",
+    "expected_source": "AAPL_annual_report.pdf",
+    "page": 9,
+    "verbatim_snippet": "outsourcing partners located primarily in China mainland, India, Japan, South Korea, Taiwan and Vietnam"
+  },
+  {
+    "id": "gs_02",
+    "question": "What risk does Apple describe regarding foreign currency-denominated sales and earnings?",
+    "expected_route": "pdf",
+    "ground_truth": "A stronger U.S. dollar reduces the U.S. dollar value of Apple's foreign currency-denominated sales and earnings and generally leads Apple to raise international pricing.",
+    "expected_source": "AAPL_annual_report.pdf",
+    "page": 18,
+    "verbatim_snippet": "foreign currency–denominated sales and earnings, and generally leads the Company to raise international pricing"
+  },
+  {
+    "id": "gs_03",
+    "question": "What competitive pressures does Apple highlight regarding gross margins?",
+    "expected_route": "pdf",
+    "ground_truth": "Apple cites price competition, downward pressure on gross margins, continual improvement in product performance, and consumer and business price sensitivity.",
+    "expected_source": "AAPL_annual_report.pdf",
+    "page": 5,
+    "verbatim_snippet": "price competition, downward pressure on gross margins, continual improvement in product performance"
+  },
+  {
+    "id": "gs_04",
+    "question": "How many members does LinkedIn have and how is Microsoft integrating AI agents into it?",
+    "expected_route": "pdf",
+    "ground_truth": "LinkedIn has 1.2 billion members, and Microsoft is bringing AI agents into the core workflows of sales, hiring, and related areas.",
+    "expected_source": "MSFT_annual_report.pdf",
+    "page": 5,
+    "verbatim_snippet": "LinkedIn is now home to 1.2 billion members, and we are bringing AI agents into the core workflows"
+  },
+  {
+    "id": "gs_05",
+    "question": "What is Microsoft's intelligent cloud and intelligent edge platform strategy?",
+    "expected_route": "pdf",
+    "ground_truth": "Microsoft aims to build the intelligent cloud and intelligent edge platform to provide a foundation for customers' digital workloads.",
+    "expected_source": "MSFT_annual_report.pdf",
+    "page": 12,
+    "verbatim_snippet": "Build the intelligent cloud and intelligent edge platform to provide a foundation for our customers’ digital workloads"
+  },
+  {
+    "id": "gs_06",
+    "question": "What did Tesla expand at Gigafactory Texas and announce with Samsung?",
+    "expected_route": "pdf",
+    "ground_truth": "Tesla expanded Cortex, its training cluster at Gigafactory Texas, and announced a collaboration with Samsung to manufacture advanced semiconductors for AI inference.",
+    "expected_source": "TSLA_annual_report.pdf",
+    "page": 7,
+    "verbatim_snippet": "expanded Cortex, our training cluster at Gigafactory Texas, and announced a new collaboration with Samsung"
+  },
+  {
+    "id": "gs_07",
+    "question": "How does Tesla describe its Supercharger network in its annual report?",
+    "expected_route": "pdf",
+    "ground_truth": "Tesla has a growing global network of Tesla Superchargers, which are industrial-grade, high-speed vehicle chargers.",
+    "expected_source": "TSLA_annual_report.pdf",
+    "page": 8,
+    "verbatim_snippet": "growing global network of Tesla Superchargers, which are our industrial-grade, high-speed vehicle chargers"
+  },
+  {
+    "id": "gs_08",
+    "question": "What was AAPL revenue and net income in Q4 2026?",
+    "expected_route": "sql",
+    "ground_truth": "AAPL Q4 2026 revenue was 114,477 million and net income was 30,711 million.",
+    "expected_source": "financial_metrics",
+    "reference_sql": "SELECT ticker, quarter, revenue_millions, net_income_millions FROM financial_metrics WHERE ticker = 'AAPL' AND quarter = 'Q4 2026'"
+  },
+  {
+    "id": "gs_09",
+    "question": "What was MSFT diluted EPS and net income in Q1 2027?",
+    "expected_route": "sql",
+    "ground_truth": "MSFT Q1 2027 EPS was 4.92 and net income was 36,629 million.",
+    "expected_source": "financial_metrics",
+    "reference_sql": "SELECT ticker, quarter, net_income_millions, eps FROM financial_metrics WHERE ticker = 'MSFT' AND quarter = 'Q1 2027'"
+  },
+  {
+    "id": "gs_10",
+    "question": "What was TSLA revenue and EPS in Q3 2026?",
+    "expected_route": "sql",
+    "ground_truth": "TSLA Q3 2026 revenue was 28,046 million and EPS was 0.22.",
+    "expected_source": "financial_metrics",
+    "reference_sql": "SELECT ticker, quarter, revenue_millions, eps FROM financial_metrics WHERE ticker = 'TSLA' AND quarter = 'Q3 2026'"
+  },
+  {
+    "id": "gs_11",
+    "question": "What was AMZN revenue in Q4 2025?",
+    "expected_route": "sql",
+    "ground_truth": "AMZN Q4 2025 revenue was 213,386 million.",
+    "expected_source": "financial_metrics",
+    "reference_sql": "SELECT ticker, quarter, revenue_millions FROM financial_metrics WHERE ticker = 'AMZN' AND quarter = 'Q4 2025'"
+  },
+  {
+    "id": "gs_12",
+    "question": "What was GOOGL net income and EPS in Q2 2026?",
+    "expected_route": "sql",
+    "ground_truth": "GOOGL Q2 2026 net income was 112,107 million and EPS was 9.11.",
+    "expected_source": "financial_metrics",
+    "reference_sql": "SELECT ticker, quarter, net_income_millions, eps FROM financial_metrics WHERE ticker = 'GOOGL' AND quarter = 'Q2 2026'"
+  },
+  {
+    "id": "gs_13",
+    "question": "Which company had the highest revenue in Q3 2026 among TSLA, AMZN, and GOOGL?",
+    "expected_route": "sql",
+    "ground_truth": "AMZN had the highest Q3 2026 revenue at 201,944 million, compared to GOOGL (127,577 million) and TSLA (28,046 million).",
+    "expected_source": "financial_metrics",
+    "reference_sql": "SELECT ticker, revenue_millions FROM financial_metrics WHERE quarter = 'Q3 2026' AND ticker IN ('TSLA', 'AMZN', 'GOOGL') ORDER BY revenue_millions DESC"
+  },
+  {
+    "id": "gs_14",
+    "question": "What was Apple's highest quarterly revenue and EPS across its four reported quarters?",
+    "expected_route": "sql",
+    "ground_truth": "Apple's highest quarterly revenue was 143,756 million and highest EPS was 2.84, both in Q1 2026.",
+    "expected_source": "financial_metrics",
+    "reference_sql": "SELECT ticker, quarter, revenue_millions, eps FROM financial_metrics WHERE ticker = 'AAPL' ORDER BY revenue_millions DESC LIMIT 1"
+  },
+  {
+    "id": "gs_15",
+    "question": "Compare Microsoft's Q4 2026 and Q1 2027 revenue.",
+    "expected_route": "sql",
+    "ground_truth": "Microsoft revenue increased from 90,007 million in Q4 2026 to 92,279 million in Q1 2027.",
+    "expected_source": "financial_metrics",
+    "reference_sql": "SELECT ticker, quarter, revenue_millions FROM financial_metrics WHERE ticker = 'MSFT' AND quarter IN ('Q4 2026', 'Q1 2027')"
+  },
+  {
+    "id": "gs_16",
+    "question": "What was AAPL revenue in Q4 2026, and what supply-chain component risks does Apple disclose?",
+    "expected_route": "both",
+    "ground_truth": "AAPL Q4 2026 revenue was 114,477 million, and Apple discloses that it may not be able to extend or renew component supply agreements on similar terms or obtain sufficient quantities in a timely manner.",
+    "expected_source": "financial_metrics + AAPL_annual_report.pdf",
+    "page": 6,
+    "verbatim_snippet": "extend or renew agreements for the supply of components on similar terms, or at all",
+    "reference_sql": "SELECT ticker, quarter, revenue_millions FROM financial_metrics WHERE ticker = 'AAPL' AND quarter = 'Q4 2026'"
+  },
+  {
+    "id": "gs_17",
+    "question": "What was AAPL net income in Q1 2026, and what advertising services does Apple offer?",
+    "expected_route": "both",
+    "ground_truth": "AAPL Q1 2026 net income was 42,097 million, and Apple's advertising services include third-party licensing arrangements and its own advertising platforms.",
+    "expected_source": "financial_metrics + AAPL_annual_report.pdf",
+    "page": 5,
+    "verbatim_snippet": "advertising services include third-party licensing arrangements and the Company’s own advertising platforms",
+    "reference_sql": "SELECT ticker, quarter, net_income_millions FROM financial_metrics WHERE ticker = 'AAPL' AND quarter = 'Q1 2026'"
+  },
+  {
+    "id": "gs_18",
+    "question": "What was MSFT revenue in Q1 2027, and what milestone did Microsoft report for annual Azure revenue?",
+    "expected_route": "both",
+    "ground_truth": "MSFT Q1 2027 revenue was 92,279 million, and Microsoft reported surpassing $75 billion in annual Azure revenue for the first time.",
+    "expected_source": "financial_metrics + MSFT_annual_report.pdf",
+    "page": 7,
+    "verbatim_snippet": "surpassing $75 billion in annual Azure revenue for the first time",
+    "reference_sql": "SELECT ticker, quarter, revenue_millions FROM financial_metrics WHERE ticker = 'MSFT' AND quarter = 'Q1 2027'"
+  },
+  {
+    "id": "gs_19",
+    "question": "What was TSLA net income in Q3 2026, and in which U.S. states does Tesla have manufacturing facilities?",
+    "expected_route": "both",
+    "ground_truth": "TSLA Q3 2026 net income was 787 million, and Tesla has manufacturing facilities in California, New York, Texas, and Nevada.",
+    "expected_source": "financial_metrics + TSLA_annual_report.pdf",
+    "page": 10,
+    "verbatim_snippet": "manufacturing facilities in the U.S. in California, New York, Texas and Nevada",
+    "reference_sql": "SELECT ticker, quarter, net_income_millions FROM financial_metrics WHERE ticker = 'TSLA' AND quarter = 'Q3 2026'"
+  },
+  {
+    "id": "gs_20",
+    "question": "What was TSLA EPS in Q4 2025, and how did the OBBBA enacted on July 4, 2025 affect EV tax credits?",
+    "expected_route": "both",
+    "ground_truth": "TSLA Q4 2025 EPS was 0.24, and the OBBBA enacted on July 4, 2025 repeals individual consumer tax credits for electric vehicles and residential energy property.",
+    "expected_source": "financial_metrics + TSLA_annual_report.pdf",
+    "page": 10,
+    "verbatim_snippet": "repeals individual consumer tax credits for electric vehicles and residential energy property",
+    "reference_sql": "SELECT ticker, quarter, eps FROM financial_metrics WHERE ticker = 'TSLA' AND quarter = 'Q4 2025'"
+  }
+]

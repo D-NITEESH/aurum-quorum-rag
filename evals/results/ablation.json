@@ -1,0 +1,16 @@
+{
+  "question_count": 12,
+  "relevance_definition": "chunk contains verbatim snippet or snippet page for expected source",
+  "bm25": {
+    "recall_at_4": 0.6667
+  },
+  "dense": {
+    "recall_at_4": 0.4167
+  },
+  "hybrid": {
+    "recall_at_4": 0.75
+  },
+  "hybrid_rerank": {
+    "recall_at_4": 0.5833
+  }
+}

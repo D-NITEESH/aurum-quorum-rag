@@ -1,0 +1,6 @@
+{
+  "total_questions": 20,
+  "correct_routes": 11,
+  "routing_accuracy": 0.55,
+  "o3_subset_accuracy": 0.6
+}

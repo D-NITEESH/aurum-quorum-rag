@@ -110,3 +110,45 @@ def test_supervisor_max_5_iterations() -> None:
     resp = sup.run("Loop forever?")
     assert len(resp.trace) == 5
     assert "maximum supervisor iterations" in resp.answer.lower()
+
+
+def test_o3_routing_rule_cases() -> None:
+    """APPROVED ADDITION O3: prompt routes figures to SQL and risks/outlook/explanations to PDF."""
+    from src.agents.supervisor import SUPERVISOR_SYSTEM_PROMPT
+
+    prompt_lower = SUPERVISOR_SYSTEM_PROMPT.lower()
+    assert "revenue" in prompt_lower
+    assert "net income" in prompt_lower
+    assert "eps" in prompt_lower
+    assert "call_sql_agent" in prompt_lower
+    assert "risks" in prompt_lower
+    assert "outlook" in prompt_lower
+    assert "call_pdf_agent" in prompt_lower
+
+    sql_router = _StubRouterLLM(
+        [
+            RouteDecision(next_action="CALL_SQL_AGENT", instructions="Query revenue and EPS."),
+            RouteDecision(next_action="FINISH", instructions="Done", final_answer="114,477M"),
+        ]
+    )
+    sup_sql = Supervisor(
+        Settings(_env_file=None),
+        router_llm=sql_router,
+        pdf_agent=_StubSpecialist("unused"),
+        sql_agent=_StubSpecialist("114,477M"),
+    )
+    assert sup_sql.run("What was AAPL revenue and EPS in Q4 2026?").trace[0].action == "CALL_SQL_AGENT"
+
+    pdf_router = _StubRouterLLM(
+        [
+            RouteDecision(next_action="CALL_PDF_AGENT", instructions="Search risks and outlook."),
+            RouteDecision(next_action="FINISH", instructions="Done", final_answer="Supply risks."),
+        ]
+    )
+    sup_pdf = Supervisor(
+        Settings(_env_file=None),
+        router_llm=pdf_router,
+        pdf_agent=_StubSpecialist("Supply risks."),
+        sql_agent=_StubSpecialist("unused"),
+    )
+    assert sup_pdf.run("Explain Apple's supply chain risks and outlook.").trace[0].action == "CALL_PDF_AGENT"
